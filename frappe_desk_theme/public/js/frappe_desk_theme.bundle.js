@@ -913,7 +913,8 @@ class FrappeDeskTheme {
 		// every later login. On the login page the flag is dropped; elsewhere it only
 		// counts if it was set by the same user.
 		const onLoginPage =
-			document.body.classList.contains("login-page") || document.querySelector("#page-login");
+			document.body.classList.contains("login-page") ||
+			document.querySelector("#page-login");
 		if (onLoginPage) {
 			try {
 				sessionStorage.removeItem(redirectFlagKey);
@@ -923,7 +924,8 @@ class FrappeDeskTheme {
 			this.didInitialSidebarLoginRedirect = false;
 			return;
 		}
-		const currentUser = (typeof frappe !== "undefined" && frappe.session && frappe.session.user) || "";
+		const currentUser =
+			(typeof frappe !== "undefined" && frappe.session && frappe.session.user) || "";
 		try {
 			if (sessionStorage.getItem(redirectFlagKey) === currentUser && currentUser) {
 				return;
@@ -966,7 +968,12 @@ class FrappeDeskTheme {
 		// frappe.get_route() is null until the router has parsed the URL, which on a hard load
 		// (a link opened in a new tab) is after this runs; read the path so a deep link is
 		// not mistaken for the landing screen.
-		const route = frappe.get_route() || path.replace(/^\/desk/, "").split("/").filter(Boolean);
+		const route =
+			frappe.get_route() ||
+			path
+				.replace(/^\/desk/, "")
+				.split("/")
+				.filter(Boolean);
 
 		// Heuristic: only redirect from generic initial desk routes
 		// We *don't* treat specific workspace routes as initial, so reloads
