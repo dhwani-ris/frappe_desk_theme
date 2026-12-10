@@ -963,7 +963,10 @@ class FrappeDeskTheme {
 			return;
 		}
 
-		const route = frappe.get_route() || [];
+		// frappe.get_route() is null until the router has parsed the URL, which on a hard load
+		// (a link opened in a new tab) is after this runs; read the path so a deep link is
+		// not mistaken for the landing screen.
+		const route = frappe.get_route() || path.replace(/^\/desk/, "").split("/").filter(Boolean);
 
 		// Heuristic: only redirect from generic initial desk routes
 		// We *don't* treat specific workspace routes as initial, so reloads
